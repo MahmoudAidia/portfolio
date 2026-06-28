@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 function MobileNav({ setOpenNav }) {
   const elements = [
     { title: "About", secId: "about-sec" },
+    { title: "Experience", secId: "experience-sec" },
+    { title: "Skills", secId: "skills-sec" },
     { title: "Projects", secId: "projects-sec" },
     { title: "Contacts", secId: "contacts-sec" },
   ];
@@ -22,8 +24,7 @@ function MobileNav({ setOpenNav }) {
               animate={{ opacity: 1 }}
               transition={{ delay: id / 10 + 1 }}
               key={id}
-              onClick={() => setOpenNav((prev) => !prev)}
-            >
+              onClick={() => setOpenNav((prev) => !prev)}>
               <a href={`#${item.secId}`} className="nav-item">
                 {item.title}
               </a>
