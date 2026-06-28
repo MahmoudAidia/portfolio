@@ -1,0 +1,15 @@
+.vertical-timeline::before {
+  background: black !important;
+}
+.date {
+  color: #121a1c;
+}
+
+@media only screen and (max-width: 1700px) {
+  .vertical-timeline-element-date {
+    display: block !important;
+    float: none !important;
+    color: #aaaaaa !important;
+    margin-top: 10px !important;
+  }
+}

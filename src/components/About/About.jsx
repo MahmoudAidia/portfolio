@@ -25,10 +25,20 @@ function About() {
 
           <div className="intro">
             <p>
-              With over 1.5 years of experience as a frontend developer, I
-              specialize in crafting responsive and user-friendly web
-              applications. I excel in creating intuitive interfaces and enjoy
-              working in collaborative, agile environments.
+              IT Engineer with experience in technical support, system
+              administration, networking, and virtualization. Passionate about
+              DevOps practices and modern infrastructure, with a strong interest
+              in automation, cloud computing, containerization, and CI/CD
+              pipelines. Alongside my infrastructure background, I have
+              Front-End development experience using React.js and Next.js,
+              allowing me to build fast, responsive, and user-friendly web
+              applications. This combination of infrastructure and development
+              knowledge helps me understand the complete software delivery
+              lifecycle. I am a continuous learner who enjoys tackling technical
+              challenges, adopting new technologies, and contributing to
+              high-quality, scalable, and reliable solutions. I am currently
+              seeking opportunities where I can grow as a DevOps Engineer while
+              leveraging my IT and software development experience.
             </p>
           </div>
 
@@ -60,7 +70,7 @@ function About() {
             </div>
             <div className="stats-item">
               <div className="nums">
-                <span>310</span>
+                <span>320</span>
                 <span>+</span>
               </div>
               <p>Leetcode Problems</p>

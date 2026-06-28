@@ -2,7 +2,7 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import EmailIcon from "@mui/icons-material/Email";
-
+import Leetcode from "../../UI/Leetcode";
 import "./Contact.scss";
 function Contact() {
   return (
@@ -16,8 +16,7 @@ function Contact() {
         <a
           href="https://www.linkedin.com/in/mahmoud-m-aidia-605298224/"
           className="item"
-          target="_blank"
-        >
+          target="_blank">
           <span>LinkedIn</span>
           <LinkedInIcon />
         </a>{" "}
@@ -28,25 +27,32 @@ function Contact() {
         <a
           href="https://github.com/MahmoudAidia"
           className="item"
-          target="_blank"
-        >
+          target="_blank">
           <span>GitHub</span>
           <GitHubIcon />
         </a>
         <a
           href="mailto:mahmoudaidia.dev@gmail.com"
           className="item"
-          target="_blank"
-        >
+          target="_blank">
           <span>Email</span>
           <EmailIcon />
         </a>
+        {/*
+         <a
+          href="https://leetcode.com/u/MahmoudAidia/"
+          className="item"
+          target="_blank">
+          <span>LeetCode</span>
+          <Leetcode />
+        </a>
+      */}
       </div>
 
       <div className="contact-text">
         <h5>
-          <span>Mahmoud Aidia</span>
-          <span>Developer, Problem Solver & Software Engineer</span>
+          <span>Mahmoud Mostafa</span>
+          <span>DevOps Engineer, Problem Solver</span>
         </h5>
 
         <p>
