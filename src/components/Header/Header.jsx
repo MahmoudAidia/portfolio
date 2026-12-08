@@ -9,6 +9,7 @@ import {
   useScroll,
 } from "framer-motion";
 import MobileNav from "../MobileNav/MobileNav";
+import DocumentModal from "../../UI/DocumentModal";
 import { NAV_ITEMS } from "../../data/navigation";
 import { EASE_OUT_EXPO } from "../../utils/motion";
 import { useTheme } from "../../context/useTheme";
@@ -17,6 +18,7 @@ import "./Header.scss";
 function Header() {
   const { theme, toggleTheme } = useTheme();
   const [openNav, setOpenNav] = useState(false);
+  const [openCv, setOpenCv] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const scrollLockTimerRef = useRef(null);
@@ -190,18 +192,18 @@ function Header() {
               </AnimatePresence>
             </motion.button>
 
-            <motion.a
+            <motion.button
+              type="button"
+              className="cvButton"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.4, ease: EASE_OUT_EXPO }}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              href="https://flowcv.com/resume/9gvae803bheq"
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={() => setOpenCv(true)}
             >
-              Download CV
-            </motion.a>
+              View CV
+            </motion.button>
 
             <motion.button
               type="button"
@@ -222,6 +224,15 @@ function Header() {
       <AnimatePresence>
         {openNav && <MobileNav setOpenNav={setOpenNav} />}
       </AnimatePresence>
+
+      <DocumentModal
+        isOpen={openCv}
+        onClose={() => setOpenCv(false)}
+        title="Mahmoud Mostafa — CV"
+        subtitle="Network Engineer & System Administrator"
+        fileUrl="/Mahmoud-Mostafa-CV.pdf"
+        downloadName="Mahmoud-Mostafa-CV.pdf"
+      />
     </>
   );
 }

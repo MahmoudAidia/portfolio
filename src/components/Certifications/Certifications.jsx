@@ -1,35 +1,20 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import CloseIcon from "@mui/icons-material/Close";
 import { AnimatePresence, motion } from "framer-motion";
 import FilterItem from "../../UI/FilterItem";
-import Modal from "../../UI/Modal";
+import DocumentModal from "../../UI/DocumentModal";
 import { certificationsList } from "../../data/certifications";
 import { EASE_OUT_EXPO, VIEWPORT_ONCE, fadeInUp } from "../../utils/motion";
 import "./Certifications.scss";
 
 const filters = ["All", "Certifications", "Courses"];
 
-function isPdfFile(filePath = "") {
-  return filePath.toLowerCase().split("?")[0].endsWith(".pdf");
-}
-
 function Certifications() {
   const [filter, setFilter] = useState("All");
   const [selectedCertificate, setSelectedCertificate] = useState(null);
-
-  useEffect(() => {
-    if (!selectedCertificate) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [selectedCertificate]);
 
   const filteredItems = useMemo(() => {
     if (filter === "All") return certificationsList;
@@ -166,66 +151,14 @@ function Certifications() {
         </AnimatePresence>
       </motion.div>
 
-      <AnimatePresence>
-        {selectedCertificate && (
-          <Modal setOpen={handleCloseModal} className="cert-modal">
-            <div className="cert-modal-header">
-              <div className="cert-modal-title">
-                <h3>{selectedCertificate.title}</h3>
-                {selectedCertificate.issuer && (
-                  <span>{selectedCertificate.issuer}</span>
-                )}
-              </div>
-              <div className="cert-modal-actions">
-                {selectedCertificate.credentialUrl && (
-                  <a
-                    href={selectedCertificate.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cert-modal-action"
-                  >
-                    <span>Verify</span>
-                    <OpenInNewIcon />
-                  </a>
-                )}
-                <a
-                  href={selectedCertificate.certificateFile}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert-modal-action"
-                >
-                  <span>Open</span>
-                  <OpenInNewIcon />
-                </a>
-                <button
-                  type="button"
-                  aria-label="Close certificate preview"
-                  className="cert-modal-close"
-                  onClick={handleCloseModal}
-                >
-                  <CloseIcon />
-                </button>
-              </div>
-            </div>
-
-            <div className="cert-modal-body">
-              {isPdfFile(selectedCertificate.certificateFile) ? (
-                <iframe
-                  src={`${selectedCertificate.certificateFile}#view=FitH`}
-                  title={selectedCertificate.title}
-                  className="cert-viewer-pdf"
-                />
-              ) : (
-                <img
-                  src={selectedCertificate.certificateFile}
-                  alt={selectedCertificate.title}
-                  className="cert-viewer-img"
-                />
-              )}
-            </div>
-          </Modal>
-        )}
-      </AnimatePresence>
+      <DocumentModal
+        isOpen={Boolean(selectedCertificate)}
+        onClose={handleCloseModal}
+        title={selectedCertificate?.title}
+        subtitle={selectedCertificate?.issuer}
+        fileUrl={selectedCertificate?.certificateFile}
+        verifyUrl={selectedCertificate?.credentialUrl}
+      />
     </section>
   );
 }
