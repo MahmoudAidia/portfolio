@@ -1,6 +1,3 @@
-import Work from "../../UI/WorkIcon";
-import School from "../../UI/SchoolIcon";
-
 const timeLineElements = [
   {
     id: 1,

@@ -1,52 +1,72 @@
 .mobileNav {
   min-width: 250px;
   width: 250px;
-  // height: 200px;
-  color: hsl(var(--navbar-text-color));
+  color: var(--navbar-text-color);
   display: flex;
   flex-direction: column;
   justify-content: center;
 
-  div {
+  .closeRow {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
+    margin-bottom: 12px;
 
-    svg {
-      width: 30px;
-      height: 30px;
+    .closeButton {
+      background: transparent;
+      border: none;
+      color: inherit;
       cursor: pointer;
-      transition: all 0.4s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: color 0.3s ease;
+
+      svg {
+        width: 30px;
+        height: 30px;
+      }
+
       &:hover {
         color: hsl(var(--accent-color));
       }
     }
   }
+
   ul {
     font-size: 20px;
     list-style: none;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 30px;
+    gap: 28px;
+
     li {
       position: relative;
+
       &::after {
         content: "";
-        height: 3px;
+        height: 2px;
         width: 0%;
         background-color: hsl(var(--accent-color));
         position: absolute;
-        bottom: -10px;
+        bottom: -8px;
         left: 0;
-        transition: all 0.4s;
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       &:hover::after {
         width: 100%;
       }
+
+      &:hover a {
+        color: hsl(var(--accent-color));
+      }
+
       a {
         text-decoration: none;
         color: inherit;
+        transition: color 0.25s ease;
       }
     }
   }

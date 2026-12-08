@@ -1,15 +1,76 @@
-.vertical-timeline::before {
-  background: black !important;
-}
-.date {
-  color: #121a1c;
+.timeline-section {
+  .timeline-heading {
+    text-align: center;
+    padding-top: 60px;
+    margin-bottom: 50px;
+    color: var(--text-alt-heading);
+    font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  }
 }
 
-@media only screen and (max-width: 1700px) {
+.vertical-timeline::before {
+  background: linear-gradient(
+    180deg,
+    #0ec47e,
+    #5550ff,
+    var(--text-alt-heading)
+  ) !important;
+}
+
+.vertical-timeline-element-content {
+  border-radius: 10px !important;
+  box-shadow: 0 12px 30px rgba(18, 26, 28, 0.1) !important;
+  border-top: 3px solid hsl(var(--accent-color));
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease, background-color 0.35s ease !important;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(18, 26, 28, 0.16) !important;
+  }
+
+  .vertical-timeline-element-title {
+    color: var(--text-timeline-title);
+    margin-bottom: 6px;
+  }
+
+  .vertical-timeline-element-subtitle {
+    color: hsl(var(--accent-color));
+    font-weight: 500;
+  }
+
+  .timeline-description {
+    color: var(--text-timeline-body);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+}
+
+.vertical-timeline-element-icon {
+  box-shadow: 0 0 0 4px var(--timeline-icon-ring),
+    0 6px 16px rgba(18, 26, 28, 0.2) !important;
+  transition: transform 0.3s ease !important;
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+.vertical-timeline-element:hover .vertical-timeline-element-icon {
+  transform: scale(1.08);
+}
+
+.date {
+  color: var(--text-timeline-date);
+  font-weight: 600 !important;
+}
+
+@media only screen and (max-width: 1169px) {
   .vertical-timeline-element-date {
     display: block !important;
     float: none !important;
-    color: #aaaaaa !important;
+    color: var(--text-timeline-date-mobile) !important;
     margin-top: 10px !important;
   }
 }

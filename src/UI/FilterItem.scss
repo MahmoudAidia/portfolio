@@ -1,10 +1,36 @@
 .filterItem {
+  position: relative;
   border: 2px solid hsl(var(--accent-color));
-  padding: 10px 20px;
+  background: transparent;
+  color: var(--text-alt-heading);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 10px 22px;
   cursor: pointer;
-  border-radius: 5px;
-  &:hover {
+  border-radius: 8px;
+  overflow: hidden;
+  transition: color 0.25s ease, box-shadow 0.25s ease;
+
+  .filter-active-bg {
+    position: absolute;
+    inset: 0;
     background-color: hsl(var(--accent-color));
+    z-index: 0;
+  }
+
+  .filter-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  &.active {
     color: #fff;
+    box-shadow: 0 6px 18px hsla(var(--accent-color), 0.3);
+  }
+
+  &:not(.active):hover {
+    background-color: hsla(var(--accent-color), 0.12);
+    color: var(--text-alt-heading);
   }
 }

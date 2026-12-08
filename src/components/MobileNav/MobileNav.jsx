@@ -1,30 +1,43 @@
-import Modal from "/src/UI/Modal";
-import "./MobileNav.scss";
 import { Close } from "@mui/icons-material";
 import { motion } from "framer-motion";
-function MobileNav({ setOpenNav }) {
-  const elements = [
-    { title: "About", secId: "about-sec" },
-    { title: "Experience", secId: "experience-sec" },
-    { title: "Skills", secId: "skills-sec" },
-    { title: "Projects", secId: "projects-sec" },
-    { title: "Contacts", secId: "contacts-sec" },
-  ];
+import Modal from "../../UI/Modal";
+import { NAV_ITEMS } from "../../data/navigation";
+import { EASE_OUT_EXPO } from "../../utils/motion";
+import "./MobileNav.scss";
 
+function MobileNav({ setOpenNav }) {
   return (
     <Modal setOpen={setOpenNav}>
-      <nav className="mobileNav">
-        <div>
-          <Close onClick={() => setOpenNav((prev) => !prev)} />
+      <nav className="mobileNav" aria-label="Mobile navigation">
+        <div className="closeRow">
+          <motion.button
+            type="button"
+            aria-label="Close navigation menu"
+            className="closeButton"
+            whileHover={{ rotate: 90 }}
+            whileTap={{ scale: 0.9 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setOpenNav(false)}
+          >
+            <Close />
+          </motion.button>
         </div>
         <ul>
-          {elements.map((item, id) => (
+          {NAV_ITEMS.map((item, id) => (
             <motion.li
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: id / 10 + 1 }}
-              key={id}
-              onClick={() => setOpenNav((prev) => !prev)}>
+              key={item.secId}
+              initial={{ opacity: 0, x: -18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -12 }}
+              transition={{
+                duration: 0.32,
+                delay: 0.08 + id * 0.05,
+                ease: EASE_OUT_EXPO,
+              }}
+              whileHover={{ x: 8 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setOpenNav(false)}
+            >
               <a href={`#${item.secId}`} className="nav-item">
                 {item.title}
               </a>

@@ -1,0 +1,32 @@
+.cursor-ball {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #6ef7be,
+    hsl(var(--accent-color)) 65%,
+    hsla(var(--accent-color), 0.75)
+  );
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 18px hsla(var(--accent-color), 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+  will-change: transform, opacity;
+
+  &.hovering {
+    background: hsla(var(--accent-color), 0.22);
+    border-color: hsl(var(--accent-color));
+    box-shadow: 0 0 24px hsla(var(--accent-color), 0.55);
+  }
+}
+
+@media (pointer: coarse), (hover: none), (prefers-reduced-motion: reduce) {
+  .cursor-ball {
+    display: none;
+  }
+}

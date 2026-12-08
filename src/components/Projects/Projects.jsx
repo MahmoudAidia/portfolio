@@ -1,51 +1,65 @@
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Card from "./Card";
-import "./Projects.scss";
-import { useState } from "react";
 import FilterItem from "../../UI/FilterItem";
 import { projectsList } from "../../data/data";
+import { VIEWPORT_ONCE, fadeInUp } from "../../utils/motion";
+import "./Projects.scss";
 
 const filters = ["All", "HTML", "JavaScript", "React"];
 
 function Projects() {
   const [filter, setFilter] = useState("All");
-  console.log(filter);
+
+  const filteredProjects = useMemo(() => {
+    if (filter === "All") return projectsList;
+    return projectsList.filter((item) => item.skills.includes(filter));
+  }, [filter]);
+
   return (
     <section className="projects" id="projects-sec">
-      <div className="projects-heading">
+      <motion.div
+        className="projects-heading"
+        variants={fadeInUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+      >
         <h2>Featured Projects</h2>
         <p>
           Good design is obvious. Great design is transparent.
-          <br /> Design is not for philosophy, it's for life.
+          <br /> Design is not for philosophy, it&apos;s for life.
         </p>
-      </div>
-      <div className="filterContainer">
+      </motion.div>
+
+      <motion.div
+        className="filterContainer"
+        variants={fadeInUp}
+        custom={0.1}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+      >
         <h3>Filter By</h3>
         <div className="filter">
-          {filters.map((item, id) => (
+          {filters.map((item) => (
             <FilterItem
-              key={id}
+              key={item}
               text={item}
               setFilter={setFilter}
               filter={filter}
             />
           ))}
         </div>
-      </div>
-      <div className="projects-flex">
-        {projectsList
-          .filter((item) => {
-            if (filter === "All") return item;
-            else if (filter === "HTML")
-              return item.skills.find((skill) => skill === "HTML");
-            else if (filter === "JavaScript")
-              return item.skills.find((skill) => skill === "JavaScript");
-            else if (filter === "React")
-              return item.skills.find((skill) => skill === "React");
-          })
-          .map((item, i) => (
-            <Card key={i} item={item} />
+      </motion.div>
+
+      <motion.div layout className="projects-flex">
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((item, i) => (
+            <Card key={item.title} item={item} index={i} />
           ))}
-      </div>
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 }

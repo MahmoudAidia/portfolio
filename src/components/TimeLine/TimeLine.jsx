@@ -1,63 +1,57 @@
-import WorkIcon from "../../UI/WorkIcon";
-import SchoolIcon from "../../UI/SchoolIcon";
-import timeLineElements from "./timeLineElements";
-import "./TimeLine.scss";
+import { motion } from "framer-motion";
 import {
   VerticalTimeline,
   VerticalTimelineElement,
 } from "react-vertical-timeline-component";
-
-import "./TimeLine.scss";
 import "react-vertical-timeline-component/style.min.css";
-const headingStyle = {};
+import WorkIcon from "../../UI/WorkIcon";
+import SchoolIcon from "../../UI/SchoolIcon";
+import timeLineElements from "./timeLineElements";
+import { VIEWPORT_ONCE, fadeInUp } from "../../utils/motion";
+import "./TimeLine.scss";
+
 function TimeLine() {
   return (
-    <div>
-      <h1
-        style={{
-          textAlign: "center",
-          paddingTop: "50px",
-          marginBottom: "50px",
-          color: "# ",
-        }}>
-        Experience & Education
-      </h1>
-      <VerticalTimeline>
+    <div className="timeline-section">
+      <motion.h1
+        className="timeline-heading"
+        variants={fadeInUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT_ONCE}
+      >
+        Experience &amp; Education
+      </motion.h1>
+      <VerticalTimeline lineColor="#121A1C">
         {timeLineElements.map((element) => {
-          let isWorkIcon = element.icon === "work";
-          let workIconStyles = { background: "#0EC47E" };
-          let schoolIconStyles = { background: "#5550FF" };
+          const isWorkIcon = element.icon === "work";
+          const iconStyle = {
+            background: isWorkIcon ? "#0EC47E" : "#5550FF",
+            color: "#fff",
+          };
+
           return (
             <VerticalTimelineElement
               contentStyle={{
-                background: "#121A1C",
-                color: "#fff",
+                background: "var(--bg-alt-card)",
+                color: "var(--text-timeline-title)",
               }}
               contentArrowStyle={{
-                borderRight: "7px solid #000",
+                borderRight: "7px solid var(--timeline-arrow)",
               }}
               key={element.id}
               date={element.date}
               dateClassName="date"
-              iconStyle={isWorkIcon ? workIconStyles : schoolIconStyles}
-              icon={element.icon === "work" ? <WorkIcon /> : <SchoolIcon />}>
-              <h3
-                style={{ color: "#AAAAAA" }}
-                className="vertical-timeline-element-title">
+              iconStyle={iconStyle}
+              icon={isWorkIcon ? <WorkIcon /> : <SchoolIcon />}
+            >
+              <h3 className="vertical-timeline-element-title">
                 {element.title}
               </h3>
-              <h5
-                style={{ color: "#AAAAAA" }}
-                className="vertical-timeline-element-subtitle">
+              <h5 className="vertical-timeline-element-subtitle">
                 {element.location}
               </h5>
-              <p
-                style={{
-                  color: "#AAAAAA",
-                  fontWeight: "300",
-                  fontSize: "16px",
-                }}
-                id="description">
+              <p className="timeline-description" id="description">
                 {element.description}
               </p>
             </VerticalTimelineElement>

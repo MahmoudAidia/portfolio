@@ -1,88 +1,168 @@
 .hero {
   padding: var(--padding);
-  padding-top: 70px;
-  padding-bottom: 130px;
+  padding-top: 90px;
+  padding-bottom: 110px;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  // flex-wrap: wrap;
-  height: 100vh;
-  background: hsl(var(--base-background));
-
-  overflow-x: hidden;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  overflow: hidden;
   position: relative;
+  transition: background-color 0.35s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle,
+      hsla(var(--accent-color), 0.14) 0%,
+      hsla(243, 100%, 66%, 0.06) 45%,
+      transparent 70%
+    );
+    filter: blur(40px);
+    pointer-events: none;
+    animation: heroPulse 7s ease-in-out infinite;
+  }
+
   .hero-bg {
-    width: 50%;
-    height: 100%;
-    background-image: url("/public/img/hero-lines.png");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
+    position: relative;
+    z-index: 1;
+    width: 52%;
+    min-height: 60vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 30px;
+    gap: 26px;
     text-align: center;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("/public/img/hero-lines.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      pointer-events: none;
+      z-index: -1;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+    }
+
     h1 {
-      font-size: 56px;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      line-height: 1.15;
     }
 
     h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
       span {
         color: hsl(var(--accent-color));
       }
     }
 
     p {
-      color: #aaa;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 620px;
     }
 
     h3 {
-      color: #ccc;
+      color: var(--text-secondary);
+      font-weight: 500;
     }
-    a {
+
+    .cta-button {
       text-decoration: none;
       color: #fff;
-      padding: 10px 20px;
-      border: none;
+      font-weight: 500;
+      padding: 12px 26px;
+      border-radius: 6px;
+      border: 1px solid hsl(var(--accent-color));
       background-color: hsl(var(--accent-color));
+      box-shadow: 0 8px 24px hsla(var(--accent-color), 0.3);
       cursor: pointer;
+      transition: box-shadow 0.3s ease, background-color 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 12px 30px hsla(var(--accent-color), 0.5);
+      }
     }
   }
 
   .left-img,
   .right-img {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 20%;
-    height: 50%;
-    background-image: url("/public/img/hero-spinner.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    animation: rotate 40s linear infinite;
+    aspect-ratio: 1 / 1;
+    max-width: 240px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("/public/img/hero-spinner.png");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      animation: rotate 40s linear infinite;
+      pointer-events: none;
+    }
+
+    .icon-float {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
     .icon {
       width: 40px;
       height: 40px;
-      fill: #ccc;
+      fill: var(--hero-icon-fill);
+      filter: drop-shadow(0 0 10px hsla(var(--accent-color), 0.35));
+      transition: fill 0.35s ease;
     }
+  }
+
+  .right-img::before {
+    animation-direction: reverse;
   }
 
   .down {
     text-decoration: none;
-    color: #fff;
+    color: var(--text-primary);
     position: absolute;
     left: 50%;
-    bottom: -0px;
-    transform: translateX(-50%);
+    bottom: 24px;
     display: flex;
     flex-direction: column;
+    align-items: center;
     row-gap: 5px;
     cursor: pointer;
+    z-index: 2;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: hsl(var(--accent-color));
+    }
   }
+}
+
+[data-theme="light"] .hero .hero-bg::before {
+  filter: invert(1);
+  opacity: 0.25;
 }
 
 @keyframes rotate {
@@ -94,15 +174,45 @@
   }
 }
 
+@keyframes heroPulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 90px 24px 90px;
+
+    .hero-bg {
+      width: 72%;
+    }
+
+    .left-img,
+    .right-img {
+      width: 14%;
+    }
+  }
+}
+
 @media (max-width: 680px) {
   .hero {
     flex-direction: column;
-    // height: 180vh;
-    height: fit-content;
+    min-height: auto;
+    padding-top: 120px;
+    padding-bottom: 100px;
+
     .hero-bg {
-      margin-top: 100px;
       width: 100%;
+      min-height: auto;
     }
+
     .right-img,
     .left-img {
       display: none;
