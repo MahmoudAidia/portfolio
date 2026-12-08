@@ -14,7 +14,7 @@ import "./Contact.scss";
 const SOCIAL_LINKS = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/mahmoud-m-aidia-605298224/",
+    href: "https://www.linkedin.com/in/mahmoud-moustafa-aidia/",
     Icon: LinkedInIcon,
   },
   {

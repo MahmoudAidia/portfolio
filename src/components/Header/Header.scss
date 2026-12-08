@@ -34,8 +34,10 @@ header {
     }
 
     nav {
-      width: 50%;
-      max-width: 560px;
+      width: auto;
+      flex: 1;
+      max-width: 620px;
+      margin: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -168,7 +170,7 @@ header {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   header {
     .header {
       padding: 16px 20px;

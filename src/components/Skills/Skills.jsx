@@ -1,87 +1,208 @@
 import { motion } from "framer-motion";
+import DnsIcon from "@mui/icons-material/Dns";
+import LanIcon from "@mui/icons-material/Lan";
+import SecurityIcon from "@mui/icons-material/Security";
+import HubIcon from "@mui/icons-material/Hub";
+import StorageIcon from "@mui/icons-material/Storage";
+import AccountTreeIcon from "@mui/icons-material/AccountTree";
+import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
+import DevicesIcon from "@mui/icons-material/Devices";
+import SettingsEthernetIcon from "@mui/icons-material/SettingsEthernet";
 import { VIEWPORT_ONCE, fadeInUp } from "../../utils/motion";
 import "./Skills.scss";
 
-const tech = [
+const frontendTech = [
   {
-    id: 1,
+    id: "html",
     name: "HTML",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original-wordmark.svg",
   },
   {
-    id: 2,
+    id: "css",
     name: "CSS",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original-wordmark.svg",
   },
   {
-    id: 3,
+    id: "js",
     name: "JavaScript",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
   },
   {
-    id: 4,
+    id: "react",
     name: "Reactjs",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
   },
   {
-    id: 5,
+    id: "nextjs",
+    name: "Next.js",
+    imgSrc:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+  },
+  {
+    id: "vuejs",
+    name: "Vue.js",
+    imgSrc:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg",
+  },
+  {
+    id: "react-router",
     name: "React Router",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactrouter/reactrouter-original.svg",
   },
   {
-    id: 6,
+    id: "sass",
     name: "Sass",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sass/sass-original.svg",
   },
   {
-    id: 7,
+    id: "redux",
     name: "Redux",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg",
   },
   {
-    id: 8,
+    id: "tailwind",
     name: "Tailwind",
     imgSrc:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original-wordmark.svg",
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
   },
   {
-    id: 9,
+    id: "responsive",
+    name: "Responsive Design",
+    Icon: DevicesIcon,
+  },
+  {
+    id: "git",
     name: "Git",
     imgSrc:
       "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
   },
   {
-    id: 10,
+    id: "github",
     name: "GitHub",
     imgSrc:
       "https://img.icons8.com/?size=100&id=62856&format=png&color=000000",
   },
   {
-    id: 11,
+    id: "framer-motion",
     name: "FramerMotion",
-    imgSrc:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/framermotion/framermotion-original.svg",
+    imgSrc: "https://cdn.simpleicons.org/framer",
   },
 ];
 
-function TechTrack({ ariaHidden = false }) {
+const infrastructureTech = [
+  {
+    id: "linux",
+    name: "Linux",
+    imgSrc:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
+  },
+  {
+    id: "bash",
+    name: "Bash",
+    imgSrc:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg",
+  },
+  {
+    id: "systemd",
+    name: "Systemd & Permissions",
+    Icon: AdminPanelSettingsIcon,
+  },
+  {
+    id: "windows-server",
+    name: "Windows Server",
+    imgSrc:
+      "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg",
+  },
+  {
+    id: "active-directory",
+    name: "Active Directory",
+    Icon: AccountTreeIcon,
+  },
+  {
+    id: "gpo",
+    name: "Group Policy (GPO)",
+    Icon: AdminPanelSettingsIcon,
+  },
+  {
+    id: "dns-dhcp",
+    name: "DNS & DHCP",
+    Icon: DnsIcon,
+  },
+  {
+    id: "wds",
+    name: "WDS",
+    Icon: DevicesIcon,
+  },
+  {
+    id: "vmware-esxi",
+    name: "VMware ESXi",
+    imgSrc: "https://cdn.simpleicons.org/vmware",
+  },
+  {
+    id: "vcenter",
+    name: "vCenter Server",
+    Icon: HubIcon,
+  },
+  {
+    id: "storage-datastores",
+    name: "Storage & Datastores",
+    Icon: StorageIcon,
+  },
+  {
+    id: "cisco",
+    name: "Cisco (CCNA)",
+    imgSrc: "https://cdn.simpleicons.org/cisco",
+  },
+  {
+    id: "routing-switching",
+    name: "Routing & Switching",
+    Icon: LanIcon,
+  },
+  {
+    id: "vlans-tcpip",
+    name: "VLANs & TCP/IP",
+    Icon: SettingsEthernetIcon,
+  },
+  {
+    id: "acls-security",
+    name: "Network Security & ACLs",
+    Icon: SecurityIcon,
+  },
+  {
+    id: "fortigate",
+    name: "FortiGate",
+    imgSrc: "https://cdn.simpleicons.org/fortinet",
+  },
+];
+
+function TechTrack({ items, reverse = false, ariaHidden = false }) {
   return (
-    <div className="technologies" aria-hidden={ariaHidden}>
-      {tech.map((item) => (
-        <div className="tech-items" key={item.id}>
-          <span>{item.name}</span>
-          <span className="tech-icon">
-            <img src={item.imgSrc} alt={item.name} loading="lazy" />
-          </span>
-        </div>
-      ))}
+    <div
+      className={`technologies ${reverse ? "reverse" : ""}`}
+      aria-hidden={ariaHidden}
+    >
+      {items.map((item) => {
+        const IconComponent = item.Icon;
+        return (
+          <div className="tech-items" key={item.id}>
+            <span>{item.name}</span>
+            <span className="tech-icon">
+              {item.imgSrc ? (
+                <img src={item.imgSrc} alt={item.name} loading="lazy" />
+              ) : (
+                <IconComponent className="tech-mui-icon" aria-hidden="true" />
+              )}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -96,9 +217,15 @@ function Skills() {
       whileInView="visible"
       viewport={VIEWPORT_ONCE}
     >
-      <div className="tech-container">
-        <TechTrack />
-        <TechTrack ariaHidden />
+      <div className="tech-rows">
+        <div className="tech-container">
+          <TechTrack items={frontendTech} />
+          <TechTrack items={frontendTech} ariaHidden />
+        </div>
+        <div className="tech-container">
+          <TechTrack items={infrastructureTech} reverse />
+          <TechTrack items={infrastructureTech} reverse ariaHidden />
+        </div>
       </div>
     </motion.section>
   );

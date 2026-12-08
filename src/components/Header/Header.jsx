@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import MenuIcon from "@mui/icons-material/Menu";
 import ModeNightIcon from "@mui/icons-material/ModeNight";
 import LightModeIcon from "@mui/icons-material/LightMode";
@@ -19,10 +19,40 @@ function Header() {
   const [openNav, setOpenNav] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const scrollLockTimerRef = useRef(null);
+  const isScrollLockedRef = useRef(false);
   const { scrollY } = useScroll();
+
+  const updateActiveSection = useCallback(() => {
+    if (isScrollLockedRef.current) return;
+
+    const atPageBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 16;
+
+    if (atPageBottom) {
+      setActiveSection(NAV_ITEMS[NAV_ITEMS.length - 1].secId);
+      return;
+    }
+
+    const triggerOffset = 150;
+    const sectionIds = ["hero-sec", ...NAV_ITEMS.map((item) => item.secId)];
+    let current = "";
+
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= triggerOffset) {
+        current = id === "hero-sec" ? "" : id;
+      }
+    }
+
+    setActiveSection(current);
+  }, []);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 24);
+    updateActiveSection();
   });
 
   useEffect(() => {
@@ -35,33 +65,45 @@ function Header() {
   }, [openNav]);
 
   useEffect(() => {
-    const sectionIds = ["hero-sec", ...NAV_ITEMS.map((item) => item.secId)];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (elements.length === 0) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          const topId = visible[0].target.id;
-          setActiveSection(topId === "hero-sec" ? "" : topId);
-        }
-      },
-      {
-        rootMargin: "-30% 0px -50% 0px",
-        threshold: [0.1, 0.3, 0.6],
+    const clearLock = () => {
+      if (!isScrollLockedRef.current) return;
+      isScrollLockedRef.current = false;
+      if (scrollLockTimerRef.current) {
+        clearTimeout(scrollLockTimerRef.current);
+        scrollLockTimerRef.current = null;
       }
-    );
+      updateActiveSection();
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+    updateActiveSection();
+    window.addEventListener("resize", updateActiveSection, { passive: true });
+    window.addEventListener("wheel", clearLock, { passive: true });
+    window.addEventListener("touchstart", clearLock, { passive: true });
+    window.addEventListener("scrollend", clearLock, { passive: true });
+
+    return () => {
+      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("wheel", clearLock);
+      window.removeEventListener("touchstart", clearLock);
+      window.removeEventListener("scrollend", clearLock);
+      if (scrollLockTimerRef.current) {
+        clearTimeout(scrollLockTimerRef.current);
+      }
+    };
+  }, [updateActiveSection]);
+
+  const handleNavClick = (secId) => {
+    setActiveSection(secId);
+    isScrollLockedRef.current = true;
+    if (scrollLockTimerRef.current) {
+      clearTimeout(scrollLockTimerRef.current);
+    }
+    scrollLockTimerRef.current = setTimeout(() => {
+      isScrollLockedRef.current = false;
+      scrollLockTimerRef.current = null;
+      updateActiveSection();
+    }, 750);
+  };
 
   const isDark = theme === "dark";
 
@@ -80,6 +122,7 @@ function Header() {
             transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT_EXPO }}
             whileHover={{ scale: 1.03 }}
             href="#hero-sec"
+            onClick={() => handleNavClick("")}
             className="logo"
           >
             <span>Aidia</span>
@@ -100,6 +143,7 @@ function Header() {
                     ease: EASE_OUT_EXPO,
                   }}
                   href={`#${item.secId}`}
+                  onClick={() => handleNavClick(item.secId)}
                   className={isActive ? "active" : ""}
                 >
                   {item.title}

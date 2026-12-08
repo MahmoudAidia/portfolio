@@ -1,9 +1,15 @@
 .tech {
-  padding: 0 var(--padding);
+  padding: 28px var(--padding);
   overflow: hidden;
 
+  .tech-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
   .tech-container {
-    padding: 54px 0;
+    padding: 14px 0;
     overflow: hidden;
     display: flex;
     color: hsl(var(--accent-color));
@@ -23,19 +29,21 @@
       transparent
     );
 
-    &:hover .technologies {
-      animation-play-state: paused;
-    }
-
     .technologies {
       white-space: nowrap;
       display: flex;
-      gap: 32px;
-      padding-right: 32px;
-      animation: 28s slide infinite linear;
+      gap: 24px;
+      padding-right: 24px;
+      animation: 36s slide infinite linear;
+
+      &.reverse {
+        animation-duration: 42s;
+        animation-direction: reverse;
+      }
 
       .tech-items {
         min-width: 170px;
+        width: max-content;
         padding: 12px 18px;
         border-radius: 10px;
         border: 1px solid var(--border-subtle);
@@ -70,8 +78,18 @@
             height: 100%;
             object-fit: contain;
           }
+
+          .tech-mui-icon {
+            font-size: 24px;
+            color: #121a1c;
+          }
         }
       }
+    }
+
+    &:hover .technologies,
+    &:hover .technologies.reverse {
+      animation-play-state: paused;
     }
   }
 }

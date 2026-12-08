@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { EASE_OUT_EXPO } from "../utils/motion";
 import "./Modal.scss";
 
-function Modal({ setOpen, children }) {
+function Modal({ setOpen, children, className = "" }) {
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -30,7 +30,7 @@ function Modal({ setOpen, children }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 12 }}
         transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-        className="modal"
+        className={`modal ${className}`.trim()}
       >
         {children}
       </motion.div>

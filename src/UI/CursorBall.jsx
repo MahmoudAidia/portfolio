@@ -8,7 +8,7 @@ import {
 import "./CursorBall.scss";
 
 const INTERACTIVE_SELECTOR =
-  "a, button, [role='button'], input, textarea, select, .card, .stats-item, .tech-items";
+  "a, button, [role='button'], input, textarea, select, .card, .cert-card, .stats-item, .tech-items";
 
 function CursorBall() {
   const shouldReduceMotion = useReducedMotion();

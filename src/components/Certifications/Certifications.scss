@@ -1,0 +1,363 @@
+.certifications {
+  padding: 80px 24px 70px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+
+  .certifications-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+
+    h2 {
+      font-size: clamp(2rem, 3.5vw, 2.5rem);
+      color: hsl(var(--accent-color));
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+  }
+
+  .cert-filters {
+    margin-top: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--text-primary);
+  }
+
+  .cert-grid {
+    width: 100%;
+    max-width: 1180px;
+    margin: 46px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+    align-items: stretch;
+
+    &.single {
+      grid-template-columns: minmax(300px, 560px);
+      justify-content: center;
+    }
+
+    .cert-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 0;
+    }
+  }
+
+  .cert-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease,
+      background-color 0.35s ease;
+
+    &:hover {
+      border-color: hsla(var(--accent-color), 0.65);
+      box-shadow: 0 18px 38px hsla(var(--accent-color), 0.14),
+        0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .cert-card-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+
+      .cert-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background-color: hsla(var(--accent-color), 0.14);
+        border: 1px solid hsla(var(--accent-color), 0.35);
+        color: hsl(var(--accent-color));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cert-badge {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background-color: hsla(var(--accent-color), 0.14);
+        color: hsl(var(--accent-color));
+      }
+
+      .cert-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background-color: rgba(245, 158, 11, 0.14);
+        border: 1px solid rgba(245, 158, 11, 0.4);
+        color: #f59e0b;
+
+        &::before {
+          content: "";
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background-color: #f59e0b;
+          animation: statusPulse 1.8s ease-in-out infinite;
+        }
+      }
+
+      .cert-date {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.86rem;
+        color: var(--text-muted);
+
+        svg {
+          font-size: 15px;
+        }
+      }
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: hsl(var(--accent-color));
+      margin-bottom: 14px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .cert-skills {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      span {
+        font-size: 0.82rem;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid hsla(var(--accent-color), 0.45);
+        color: var(--text-secondary);
+        transition: background-color 0.25s ease, color 0.25s ease;
+
+        &:hover {
+          background-color: hsl(var(--accent-color));
+          color: #fff;
+        }
+      }
+    }
+
+    .cert-link {
+      margin-top: 18px;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #fff;
+      background-color: hsl(var(--accent-color));
+      border: 1px solid hsl(var(--accent-color));
+      padding: 9px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px hsla(var(--accent-color), 0.25);
+      transition: box-shadow 0.25s ease, filter 0.25s ease, opacity 0.25s ease;
+
+      svg {
+        font-size: 18px;
+      }
+
+      &:not(.is-disabled):hover {
+        box-shadow: 0 8px 20px hsla(var(--accent-color), 0.4);
+        filter: brightness(1.05);
+      }
+
+      &.is-disabled {
+        background-color: hsla(var(--accent-color), 0.12);
+        border-color: hsla(var(--accent-color), 0.35);
+        color: var(--text-muted);
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.78;
+      }
+    }
+  }
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.modal-box .modal.cert-modal {
+  width: min(920px, 94vw);
+  max-height: 90vh;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .cert-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+
+    .cert-modal-title {
+      min-width: 0;
+
+      h3 {
+        font-size: 1.12rem;
+        color: var(--text-primary);
+        margin-bottom: 3px;
+        line-height: 1.3;
+      }
+
+      span {
+        font-size: 0.88rem;
+        color: hsl(var(--accent-color));
+        font-weight: 500;
+      }
+    }
+
+    .cert-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+
+      .cert-modal-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+        background-color: hsla(var(--accent-color), 0.08);
+        padding: 6px 12px;
+        border-radius: 6px;
+        transition: border-color 0.25s ease, background-color 0.25s ease,
+          color 0.25s ease;
+
+        svg {
+          font-size: 16px;
+        }
+
+        &:hover {
+          border-color: hsl(var(--accent-color));
+          background-color: hsl(var(--accent-color));
+          color: #fff;
+        }
+      }
+
+      .cert-modal-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        background: transparent;
+        color: var(--text-primary);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 0.25s ease, color 0.25s ease,
+          transform 0.2s ease;
+
+        &:hover {
+          border-color: hsl(var(--accent-color));
+          color: hsl(var(--accent-color));
+          transform: rotate(90deg);
+        }
+      }
+    }
+  }
+
+  .cert-modal-body {
+    width: 100%;
+    height: min(72vh, 660px);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .cert-viewer-pdf {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: #fff;
+    }
+
+    .cert-viewer-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .modal-box .modal.cert-modal {
+    padding: 16px;
+
+    .cert-modal-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .cert-modal-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    .cert-modal-body {
+      height: 62vh;
+    }
+  }
+}

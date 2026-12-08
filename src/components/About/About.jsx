@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
 import FormatQuoteIcon from "@mui/icons-material/FormatQuote";
-import { animate, motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import Line from "../../UI/Line";
+import CountUpNumber from "../../UI/CountUpNumber";
 import profile from "/public/img/profile.jpg";
 import { projectsList } from "../../data/data";
 import {
@@ -12,24 +12,6 @@ import {
   staggerItem,
 } from "../../utils/motion";
 import "./About.scss";
-
-function CountUpNumber({ target }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const [displayValue, setDisplayValue] = useState(target);
-
-  useEffect(() => {
-    if (!isInView) return undefined;
-    const controls = animate(0, target, {
-      duration: 1.2,
-      ease: EASE_OUT_EXPO,
-      onUpdate: (latest) => setDisplayValue(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [isInView, target]);
-
-  return <span ref={ref}>{displayValue}</span>;
-}
 
 function About() {
   const stats = [
@@ -106,7 +88,7 @@ function About() {
               >
                 <div className="nums">
                   <CountUpNumber target={stat.value} />
-                  <span>+</span>
+                  <span className="suffix">+</span>
                 </div>
                 <p>{stat.label}</p>
               </motion.div>

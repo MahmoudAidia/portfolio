@@ -6,7 +6,9 @@ import Hero from "./components/Hero/Hero";
 import Projects from "./components/Projects/Projects";
 import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
+import Certifications from "./components/Certifications/Certifications";
 import CursorBall from "./UI/CursorBall";
+import VisitorBadge from "./UI/VisitorBadge";
 import { ThemeProvider } from "./context/ThemeContext";
 
 function App() {
@@ -21,12 +23,14 @@ function App() {
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
         <CursorBall />
+        <VisitorBadge />
         <motion.div className="scroll-progress-bar" style={{ scaleX }} />
         <Header />
         <main>
           <Hero />
           <About />
           <Experience />
+          <Certifications />
           <Skills />
           <Projects />
           <Contact />

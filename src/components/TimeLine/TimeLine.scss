@@ -39,11 +39,52 @@
     font-weight: 500;
   }
 
+  .timeline-description-groups {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .timeline-group-heading {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-timeline-title);
+      margin: 0 0 8px;
+    }
+
+    .timeline-description {
+      margin-top: 0;
+    }
+  }
+
   .timeline-description {
+    margin: 14px 0 0;
+    padding-left: 0;
+    list-style: none;
     color: var(--text-timeline-body);
     font-weight: 300;
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    li {
+      position: relative;
+      padding-left: 18px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.6em;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: hsl(var(--accent-color));
+        box-shadow: 0 0 8px hsla(var(--accent-color), 0.5);
+      }
+    }
   }
 }
 

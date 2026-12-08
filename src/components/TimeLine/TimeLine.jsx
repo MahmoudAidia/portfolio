@@ -51,9 +51,41 @@ function TimeLine() {
               <h5 className="vertical-timeline-element-subtitle">
                 {element.location}
               </h5>
-              <p className="timeline-description" id="description">
-                {element.description}
-              </p>
+              {(() => {
+                const entries = Array.isArray(element.description)
+                  ? element.description
+                  : [element.description];
+                const isGrouped = entries.some(
+                  (entry) => typeof entry === "object" && entry !== null
+                );
+
+                if (!isGrouped) {
+                  return (
+                    <ul className="timeline-description">
+                      {entries.map((point, idx) => (
+                        <li key={idx}>{point}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+
+                return (
+                  <div className="timeline-description-groups">
+                    {entries.map((group, idx) => (
+                      <div className="timeline-group" key={idx}>
+                        <h6 className="timeline-group-heading">
+                          {group.heading}
+                        </h6>
+                        <ul className="timeline-description">
+                          {group.items.map((point, itemIdx) => (
+                            <li key={itemIdx}>{point}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </VerticalTimelineElement>
           );
         })}

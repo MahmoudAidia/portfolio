@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
 import "./FilterItem.scss";
 
-function FilterItem({ text, setFilter, filter }) {
+function FilterItem({
+  text,
+  setFilter,
+  filter,
+  layoutId = "active-project-filter",
+}) {
   const isActive = filter === text;
 
   return (
@@ -15,7 +20,7 @@ function FilterItem({ text, setFilter, filter }) {
     >
       {isActive && (
         <motion.span
-          layoutId="active-project-filter"
+          layoutId={layoutId}
           className="filter-active-bg"
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
         />

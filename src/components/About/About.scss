@@ -81,17 +81,15 @@
       }
 
       .statistics {
-        display: flex;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 36px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 20px;
         padding: 16px 0;
         width: 100%;
 
         .stats-item {
-          margin: 0 auto;
-          width: 160px;
-          padding: 16px 12px;
+          width: 100%;
+          padding: 18px 12px;
           border-radius: 10px;
           border: 1px solid var(--border-subtle);
           background-color: var(--bg-surface);
@@ -107,23 +105,37 @@
           .nums {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            font-size: 40px;
+            gap: 8px;
+            font-size: 38px;
             margin-bottom: 10px;
 
-            span {
-              &:last-child {
-                color: hsl(var(--accent-color));
-                font-weight: bold;
-              }
+            .suffix {
+              color: hsl(var(--accent-color));
+              font-weight: bold;
             }
           }
 
           p {
             text-align: center;
-            font-size: 20px;
+            font-size: 18px;
             width: 100%;
             color: var(--text-secondary);
+
+            &.live-label {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+            }
+
+            .live-dot {
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background-color: hsl(var(--accent-color));
+              box-shadow: 0 0 8px hsla(var(--accent-color), 0.8);
+              animation: visitorPulse 2s ease-in-out infinite;
+            }
           }
         }
       }
@@ -205,5 +217,17 @@
       row-gap: 32px;
       padding-bottom: 60px;
     }
+  }
+}
+
+@keyframes visitorPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
   }
 }
